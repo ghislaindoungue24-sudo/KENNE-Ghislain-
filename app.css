@@ -1,0 +1,17 @@
+:root{color-scheme:light dark;--bg:#faf7f0;--card:#fff;--ink:#14130f;--p:#0f3d33;--on:#faf7f0;--gold:#86642c;--line:#e6dcc6}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1210;--card:#151d1a;--ink:#f3eee2;--p:#d9bd85;--on:#10201b;--gold:#d9bd85;--line:#2c3a35}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif}
+header,main{max-width:920px;margin:auto;padding:14px 18px}main{padding-bottom:120px}
+header{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}header b{flex:1;font:600 18px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold)}header img{width:42px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1}h1{font-size:36px}
+button,.btn{font:500 14px Jost,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--p);background:transparent;color:var(--p);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s}
+button:active{transform:scale(.96)}button:disabled{opacity:.45}.on{background:var(--p);color:var(--on)}.full{width:100%;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:8px;animation:up .5s ease both}
+.pic{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:4px;background:linear-gradient(160deg,#2b211b,#8a6a45);cursor:pointer}
+.tag{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.hero{background:linear-gradient(135deg,#0b2a23,#14483b);color:#f6efdd;border-radius:6px;padding:14px 22px;border-bottom:3px solid #c9a467}
+input,select,textarea{width:100%;min-height:46px;margin-top:8px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:10px;font:16px Jost,system-ui,sans-serif}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}nav button{padding:6px 10px;border-color:transparent}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,11 +1,8 @@
-METTRE L'APPLICATION EN LIGNE (Netlify)
-1. Décompressez le fichier ZIP.
-2. Ouvrez https://app.netlify.com/drop dans votre navigateur.
-3. Déposez le dossier « joyce » (ou le ZIP). Créez un compte gratuit pour conserver le site.
-4. Essayez l'adresse obtenue sur votre téléphone, passez une commande test.
-5. Sur téléphone : menu du navigateur > Ajouter à l'écran d'accueil.
-
-AVANT DE PARTAGER L'ADRESSE
-- produits.js : vos vrais noms, prix et photos (photos à placer dans le dossier images).
-- index.html : complétez « Livraison et échanges » (en français et en anglais).
-- Redéposez le dossier après chaque modification.
+MISE EN SERVICE (dans cet ordre)
+1. supabase.com : créez un compte puis un projet.
+2. Authentication > Users : ajoutez le propriétaire (e-mail + mot de passe, confirmé). Désactivez les nouvelles inscriptions.
+3. SQL Editor : collez supabase.sql, remplacez VOTRE_EMAIL, exécutez.
+4. Project Settings > API : copiez l'URL et la clé anon/publishable dans config.js.
+5. Mettez le dossier en ligne (Netlify).
+6. Ouvrez votre-adresse/admin.html, connectez-vous, ajoutez les perruques.
+7. Faites une commande test : le stock doit baisser. Annulez-la : il remonte.

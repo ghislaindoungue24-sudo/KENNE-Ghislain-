@@ -1,0 +1,27 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f3d33"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap"><link rel="stylesheet" href="app.css"><title>Joyce — Espace propriétaire</title></head><body>
+<header><img src="logo.svg" alt=""><b>Espace propriétaire</b><a class="btn" href="index.html">Boutique</a></header><main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const app=document.getElementById("app"),$=i=>document.getElementById(i);let P=[],edit=null;
+async function draw(){if(!db){app.innerHTML="<p>Remplissez d’abord config.js (voir LISEZ-MOI).</p>";return}
+const{data:{session}}=await db.auth.getSession();
+if(!session){app.innerHTML=`<h1>Connexion</h1><input id="mail" type="email" placeholder="E-mail"><input id="mdp" type="password" placeholder="Mot de passe"><p id="msg" role="alert"></p><button class="full on" id="login">Se connecter</button>`;return}
+P=(await db.from("products").select("*").order("id",{ascending:false})).data||[];
+const views=(await db.from("views").select("*")).data||[],orders=(await db.from("orders").select("*").order("id",{ascending:false}).limit(50)).data||[];
+const p=P.find(x=>x.id==edit)||{};
+app.innerHTML=`<h2>${p.id?"Modifier":"Ajouter une perruque"}</h2><input id="name" placeholder="Nom" value="${esc(p.name)}"><input id="price" type="number" min="0" placeholder="Prix (FCFA)" value="${esc(p.price)}"><input id="stock" type="number" min="0" placeholder="Quantité en stock" value="${esc(p.stock)}"><textarea id="description" placeholder="Description">${esc(p.description)}</textarea><input id="file" type="file" accept="image/*" aria-label="Photo"><p id="msg" role="alert"></p><button class="full on" id="save">Publier</button>
+<h2>Stock</h2>${P.map(x=>`<div class="card"><b>${esc(x.name)}</b><br><span class="tag">${x.stock>2?x.stock+" en stock":x.stock>0?"⚠ stock faible : "+x.stock:"rupture"}</span> · ${views.find(v=>v.product_id==x.id)?.n||0} clics<div class="row"><button data-edit="${x.id}">Modifier</button><button data-del="${x.id}">Supprimer</button></div></div>`).join("")}
+<h2>Commandes</h2>${orders.map(o=>`<div class="card">${esc(o.items)}<br>${esc(o.customer)}, ${esc(o.city)} · ${esc(o.payment)}<br><span class="tag">${o.cancelled?"annulée":new Date(o.created_at).toLocaleString("fr")}</span>${o.cancelled?"":`<div class="row"><button data-cancel="${o.id}">Annuler (remettre en stock)</button></div>`}</div>`).join("")||"<p>Aucune commande.</p>"}<button class="full" id="out">Se déconnecter</button>`}
+addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;let r;
+if(b.id=="login"){r=await db.auth.signInWithPassword({email:$("mail").value,password:$("mdp").value});if(r.error){$("msg").textContent="Identifiants refusés.";return}}
+if(b.id=="out")await db.auth.signOut();
+if(b.id=="save"){if(!$("name").value.trim()){$("msg").textContent="Donnez un nom.";return}b.disabled=true;
+const x={name:$("name").value.trim(),price:+$("price").value||0,stock:+$("stock").value||0,description:$("description").value},f=$("file").files[0];
+if(f){const path=Date.now()+"."+f.name.split(".").pop();r=await db.storage.from("photos").upload(path,f);if(r.error){$("msg").textContent=r.error.message;b.disabled=false;return}x.photo=db.storage.from("photos").getPublicUrl(path).data.publicUrl}
+r=edit?await db.from("products").update(x).eq("id",edit):await db.from("products").insert(x);if(r.error){$("msg").textContent=r.error.message;b.disabled=false;return}edit=null}
+if(d.edit){edit=+d.edit;scrollTo(0,0)}
+if(d.del){if(b.textContent!="Confirmer"){b.textContent="Confirmer";return}await db.from("products").delete().eq("id",+d.del)}
+if(d.cancel)await db.rpc("cancel_order",{oid:+d.cancel});
+draw()});
+draw();
+</script></body></html>
