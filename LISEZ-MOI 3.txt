@@ -1,0 +1,14 @@
+MISE EN SERVICE (dans cet ordre)
+1. supabase.com : créez un compte puis un projet.
+2. Authentication > Users : ajoutez le propriétaire (e-mail + mot de passe, confirmé). Désactivez les nouvelles inscriptions.
+3. SQL Editor : collez supabase.sql, remplacez VOTRE_EMAIL, exécutez.
+4. Project Settings > API : copiez l'URL et la clé anon/publishable dans config.js.
+5. Mettez le dossier en ligne (Netlify).
+6. Ouvrez votre-adresse/admin.html, connectez-vous, ajoutez les perruques.
+7. Faites une commande test : le stock doit baisser. Annulez-la : il remonte.
+
+MODIFIER L'APPLICATION PLUS TARD
+- Perruques, photos, prix, stock : admin.html (aucun fichier à toucher).
+- Numéro, TikTok, titres, paiements, couleurs : config.js.
+- Après un changement de fichier : remettez tout le dossier en ligne.
+- Gardez une copie du ZIP avant chaque modification.
